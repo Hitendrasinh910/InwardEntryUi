@@ -1,0 +1,23 @@
+@if(userLogged){
+  <nav class="navbar navbar-light bg-white shadow-sm py-3 fixed-top">
+  <div class="container-fluid d-flex align-items-center">
+    <!-- Brand on the left -->
+    <a class="navbar-brand text-primary fs-4 fw-semibold" routerLink="/dashboard">
+      Aira Euro Automation Pvt. Ltd.
+    </a>
+
+    <!-- Logout on the right -->
+    <div class="ms-auto me-2">
+      <button class="btn btn-outline-danger btn-sm" (click)="logout()" title="Logout">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+  <main>
+    <router-outlet />
+  </main>
+}
+@if(!userLogged){
+<router-outlet></router-outlet>
+}

@@ -1,0 +1,72 @@
+<div class="container-fluid vh-100">
+  <div class="row h-100">
+    <div class="col-md-7 d-none d-md-block p-0">
+      <img src="airabuilding.png" alt="Login" class="w-100 h-100" style="object-fit: cover;" />
+    </div>
+
+    <div class="col-md-5 col-12 d-flex align-items-center justify-content-center bg-smoky">
+      <div class="w-100 px-4" style="max-width: 450px;">
+
+        <div class="mb-4 text-start">
+          <img src="airalogo.png" alt="Aira Logo" style="height: 75px;" />
+        </div>
+
+        <div
+          class="border rounded-4 shadow-sm bg-white"
+          style="padding: 2.5rem; border-color: #eee;"
+        >
+          <h2 class="text-center mb-4">Admin Login</h2>
+
+          <form [formGroup]="loginForm">
+
+            <!-- Username -->
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input
+                type="text"
+                class="form-control"
+                id="username"
+                formControlName="username"
+                required
+              />
+              @if(loginForm.get('username')?.invalid && loginForm.get('username')?.touched){
+              <div class="text-danger">Username is required.</div>
+              }
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                formControlName="password"
+                required
+              />
+              @if(loginForm.get('password')?.invalid && loginForm.get('password')?.touched){
+              <div class="text-danger">Password is required.</div>
+              }
+            </div>
+
+            <!-- Remember Me -->
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe" />
+              <label class="form-check-label" for="rememberMe">Remember Me</label>
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              (click)="onSubmit()"
+            >
+              Login
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

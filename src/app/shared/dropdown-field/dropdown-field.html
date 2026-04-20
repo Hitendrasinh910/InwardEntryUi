@@ -1,0 +1,24 @@
+<!-- <div class="mb-3"> -->
+  <label [for]="controlName" class="form-label">{{ label }}
+    @if(formControl.errors?.['required']){
+            <span class="text-danger">*</span>
+        }
+  </label>
+  <select
+  (change)="onValueChange($event)"
+    [id]="controlName"
+    class="form-select"
+    [formControl]="formControl"
+    [class.is-invalid]="formControl.invalid && (formControl.dirty || formControl.touched)"
+    [class.is-valid]="formControl.valid && (formControl.dirty || formControl.touched)"
+  >
+    <option value="" disabled>Select {{ label }}</option>
+    <option *ngFor="let option of options" [ngValue]="option.value" [attr.title]="option.label">
+      {{ option.label }}
+    </option>
+  </select>
+
+  <div *ngIf="formControl.touched || formControl.dirty" class="text-danger mt-1">
+    <p *ngIf="formControl.errors?.['required']">This field is required.</p>
+  </div>
+<!-- </div> -->

@@ -1,0 +1,131 @@
+<h3>Rate Inward Entry</h3>
+<div class="form p-4 bg-white shadow rounded">
+    <form [formGroup]="inwardEntryForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+            <label for="partyName" class="form-label">Party Name</label>
+            <input id="partyName" type="text" formControlName="partyName" class="form-control"
+                [class.is-invalid]="inwardEntryForm.get('partyName')?.invalid && inwardEntryForm.get('partyName')?.touched" />
+            <div *ngIf="inwardEntryForm.get('partyName')?.invalid && inwardEntryForm.get('partyName')?.touched"
+                class="invalid-feedback">
+                Party Name is required
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="entryDate" class="form-label">Inward Date</label>
+            <input id="entryDate" type="text" class="form-control" [value]="entryDate" readonly />
+        </div>
+        <div class="mb-3">
+            <label for="inwardTime" class="form-label">Inward Time</label>
+            <input id="inwardTime" type="text" class="form-control" [value]="inwardTime" readonly />
+        </div>
+        <hr />
+
+        <!-- Bill Entries -->
+        <div formArrayName="billEntries">
+            <div *ngFor="let billEntry of billEntries.controls; let i = index" [formGroupName]="i"
+                class="border p-3 mb-3 rounded">
+
+                <h5>Bill Entry {{ i + 1 }}</h5>
+
+                <div class="mb-3">
+                    <label for="billNumber-{{i}}" class="form-label">Bill Number</label>
+                    <input id="billNumber-{{i}}" type="text" formControlName="billNumber" class="form-control"
+                        [class.is-invalid]="billEntry.get('billNumber')?.invalid && billEntry.get('billNumber')?.touched" />
+                    <div *ngIf="billEntry.get('billNumber')?.invalid && billEntry.get('billNumber')?.touched"
+                        class="invalid-feedback">
+                        Bill Number is required
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="billPhotoId-{{i}}" class="form-label">Bill/Challan Photo</label>
+                    <!-- <input id="billPhotoId-{{i}}" type="file" (change)="onFileSelected($event, i, 'billPhotoId')"
+                        class="form-control" /> -->
+                        <input
+  id="billPhotoId-{{i}}"
+  type="file"
+  accept="image/*"
+  capture="environment"
+  (change)="onFileSelected($event, i, 'billPhotoId')"
+  class="form-control"
+/>
+                    <button type="button" class="btn btn-sm btn-primary mt-1" (click)="uploadPhoto(i, 'billPhotoId')">
+                        Upload
+                    </button>
+                    <button *ngIf="billEntry.get('billPhotoId')?.value" type="button"
+                        class="btn btn-sm btn-info mt-1 ms-2" (click)="viewPhoto(billEntry.get('billPhotoId')?.value)">
+                        View
+                    </button>
+                </div>
+                <!-- <div class="mb-3">
+            <label for="billPhotoId-{{i}}" class="form-label">Bill Photo ID</label>
+            <input id="billPhotoId-{{i}}" type="text" formControlName="billPhotoId" class="form-control" />
+          </div> -->
+
+                <div class="mb-3">
+                    <label for="vehicleDetailPhotoId-{{i}}" class="form-label">Vehicle Number Plate with Driver</label>
+                    <input id="vehicleDetailPhotoId-{{i}}" type="file"
+                        (change)="onFileSelected($event, i, 'vehicleDetailPhotoId')" class="form-control" />
+                    <button type="button" class="btn btn-sm btn-primary mt-1"
+                        (click)="uploadPhoto(i, 'vehicleDetailPhotoId')">
+                        Upload
+                    </button>
+                    <button *ngIf="billEntry.get('vehicleDetailPhotoId')?.value" type="button"
+                        class="btn btn-sm btn-info mt-1 ms-2"
+                        (click)="viewPhoto(billEntry.get('vehicleDetailPhotoId')?.value)">
+                        View
+                    </button>
+                    <!-- <label for="vehicleDetailPhotoId-{{i}}" class="form-label">Vehicle Detail Photo ID</label>
+                    <input id="vehicleDetailPhotoId-{{i}}" type="text" formControlName="vehicleDetailPhotoId"
+                        class="form-control" /> -->
+                </div>
+
+                <div class="mb-3">
+                    <label for="vehicleMaterialPhotoId-{{i}}" class="form-label">Vehicle with Material</label>
+                    <input id="vehicleMaterialPhotoId-{{i}}" type="file"
+                        (change)="onFileSelected($event, i, 'vehicleMaterialPhotoId')" class="form-control" />
+                    <button type="button" class="btn btn-sm btn-primary mt-1"
+                        (click)="uploadPhoto(i, 'vehicleMaterialPhotoId')">
+                        Upload
+                    </button>
+                    <button *ngIf="billEntry.get('vehicleMaterialPhotoId')?.value" type="button"
+                        class="btn btn-sm btn-info mt-1 ms-2"
+                        (click)="viewPhoto(billEntry.get('vehicleMaterialPhotoId')?.value)">
+                        View
+                    </button>
+                    <!-- <label for="vehicleMaterialPhotoId-{{i}}" class="form-label">Vehicle Material Photo ID</label>
+                    <input id="vehicleMaterialPhotoId-{{i}}" type="text" formControlName="vehicleMaterialPhotoId"
+                        class="form-control" /> -->
+                </div>
+
+                <div class="mb-3">
+                    <label for="extraPhotoId-{{i}}" class="form-label">Other</label>
+                    <input id="extraPhotoId-{{i}}" type="file" (change)="onFileSelected($event, i, 'extraPhotoId')"
+                        class="form-control" />
+                    <button type="button" class="btn btn-sm btn-primary mt-1" (click)="uploadPhoto(i, 'extraPhotoId')">
+                        Upload
+                    </button>
+                    <button *ngIf="billEntry.get('extraPhotoId')?.value" type="button"
+                        class="btn btn-sm btn-info mt-1 ms-2" (click)="viewPhoto(billEntry.get('extraPhotoId')?.value)">
+                        View
+                    </button>
+                    <!-- <label for="extraPhotoId-{{i}}" class="form-label">Extra Photo ID</label>
+                    <input id="extraPhotoId-{{i}}" type="text" formControlName="extraPhotoId" class="form-control" /> -->
+                </div>
+
+                <button type="button" class="btn btn-danger btn-sm" (click)="removeBillEntry(i)"
+                    *ngIf="billEntries.length > 1">
+                    Remove Bill Entry
+                </button>
+
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-secondary mb-3" (click)="addBillEntry()">Add Another Bill Entry</button>
+
+        <br />
+
+        <button type="submit" class="btn btn-primary" [disabled]="inwardEntryForm.invalid">Submit</button>
+    </form>
+</div>

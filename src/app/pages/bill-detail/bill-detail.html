@@ -1,0 +1,51 @@
+<div class="modal-header">
+  <h4 class="modal-title">{{ title }}</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+
+<div class="modal-body">
+    <div class="mb-3">
+    <label for="partyName" class="form-label fw-bold">Party Name</label>
+    <input id="partyName" [value]="partyName" class="form-control" disabled />
+  </div>
+  <div class="mb-4">
+    <label for="billNumber" class="form-label fw-bold">Bill Number</label>
+    <input id="billNumber" [value]="billNumber" class="form-control" disabled />
+  </div>
+
+  <!-- <div class="mb-3">
+    <h5 class="fw-semibold">Attached Photos</h5>
+  </div> -->
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <label class="mb-0 me-2 fw-normal">Bill Photo</label>
+    <button class="btn btn-sm btn-outline-primary" (click)="previewFile(billPhotoId)">
+      <i class="bi bi-eye"></i> View
+    </button>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <label class="mb-0 me-2 fw-normal">Vehicle Detail Photo</label>
+    <button class="btn btn-sm btn-outline-secondary" (click)="previewFile(vehicleDetailId)">
+      <i class="bi bi-eye"></i> View
+    </button>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <label class="mb-0 me-2 fw-normal">Vehicle Material Photo</label>
+    <button class="btn btn-sm btn-outline-success" (click)="previewFile(vehicleMaterialId)">
+      <i class="bi bi-eye"></i> View
+    </button>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <label class="mb-0 me-2 fw-normal">Extra Photo</label>
+    <button class="btn btn-sm btn-outline-info" (click)="previewFile(extraPhotoId)">
+      <i class="bi bi-eye"></i> View
+    </button>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button class="btn btn-secondary" (click)="close()">Close</button>
+</div>
